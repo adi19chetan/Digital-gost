@@ -33,9 +33,9 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({ nodes, edges, targetLabe
   return (
     <section
       aria-label="Digital footprint network map"
-      className="dg-glass rounded-xl overflow-hidden flex flex-col"
+      className="dg-hud-card rounded-xl overflow-hidden flex flex-col"
     >
-      <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5 bg-[#060a0e]">
+      <div className="flex items-center justify-between gap-4 border-b border-white/10 px-5 py-3.5 bg-[#05090d]">
         <div>
           <h3 className="font-display text-sm font-semibold tracking-wide text-slate-100">
             Digital Footprint Network Map
@@ -44,20 +44,20 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({ nodes, edges, targetLabe
             {targetLabel ? `Connected risk vectors for ${targetLabel}` : 'Run a scan to map identifier relationships'}
           </p>
         </div>
-        <span className="font-mono text-[11px] text-slate-400 tabular-nums shrink-0">
+        <span className="font-mono text-[11px] dg-accent-text tabular-nums shrink-0">
           {nodes.length} nodes · {edges.length} links
         </span>
       </div>
 
-      <div className="relative h-[300px] w-full bg-[#06090d] overflow-hidden">
+      <div className="relative h-[320px] w-full bg-[#04070b] overflow-hidden">
         <img
           src="/src/assets/images/network_topology_art_1798564448041.jpg"
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 h-full w-full object-cover opacity-35"
+          className="absolute inset-0 h-full w-full object-cover opacity-40"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050709] via-[#050709]/55 to-[#050709]/70" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050709] via-[#050709]/45 to-[#050709]/65" />
 
         {nodes.length === 0 ? (
           <div className="relative z-10 flex h-full items-center justify-center p-6 text-center">
@@ -82,17 +82,26 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({ nodes, edges, targetLabe
               const fy = 8 + (from.y / 100) * 58;
               const tx = 16 + (to.x / 100) * 148;
               const ty = 8 + (to.y / 100) * 58;
+              const pathD = `M ${fx} ${fy} L ${tx} ${ty}`;
               return (
-                <line
-                  key={`${edge.from}-${edge.to}-${idx}`}
-                  x1={fx}
-                  y1={fy}
-                  x2={tx}
-                  y2={ty}
-                  stroke={isHighlighted ? '#00ff88' : 'rgba(148,163,184,0.28)'}
-                  strokeWidth={isHighlighted ? 0.55 : 0.3}
-                  strokeDasharray={isHighlighted ? 'none' : '1.4 1.4'}
-                />
+                <g key={`${edge.from}-${edge.to}-${idx}`}>
+                  <path
+                    d={pathD}
+                    fill="none"
+                    stroke={isHighlighted ? '#00ff88' : 'rgba(34,211,238,0.34)'}
+                    strokeWidth={isHighlighted ? 0.55 : 0.3}
+                    strokeDasharray="1.8 1.8"
+                    className="dg-edge-flow"
+                  />
+                  {/* Travelling glowing signal packet */}
+                  <circle r={isHighlighted ? 0.9 : 0.6} fill={isHighlighted ? '#00ff88' : '#22d3ee'} opacity={isHighlighted ? 0.95 : 0.7}>
+                    <animateMotion
+                      dur={`${2.4 + (idx % 3) * 0.7}s`}
+                      repeatCount="indefinite"
+                      path={pathD}
+                    />
+                  </circle>
+                </g>
               );
             })}
 
@@ -118,6 +127,17 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({ nodes, edges, targetLabe
                   aria-label={`Inspect node ${node.label}, score ${node.risk}`}
                   className="cursor-pointer focus:outline-none"
                 >
+                  {node.group === 'target' && (
+                    <circle
+                      cx={nx}
+                      cy={ny}
+                      r={3.8}
+                      fill="none"
+                      stroke={color}
+                      strokeWidth={0.45}
+                      className="dg-sonar-ring"
+                    />
+                  )}
                   {active && (
                     <circle
                       cx={nx}
@@ -125,8 +145,9 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({ nodes, edges, targetLabe
                       r={radius + 2.3}
                       fill="none"
                       stroke={color}
-                      strokeOpacity={0.5}
-                      strokeWidth={0.42}
+                      strokeOpacity={0.65}
+                      strokeWidth={0.45}
+                      strokeDasharray="1.5 1.5"
                     />
                   )}
                   <circle
@@ -135,17 +156,17 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({ nodes, edges, targetLabe
                     r={radius}
                     fill="#060a0f"
                     stroke={color}
-                    strokeWidth={active ? 0.85 : 0.55}
+                    strokeWidth={active ? 0.9 : 0.6}
                   />
-                  <circle cx={nx} cy={ny} r={radius * 0.38} fill={color} />
+                  <circle cx={nx} cy={ny} r={radius * 0.4} fill={color} />
                   <rect
                     x={nx - labelW / 2}
                     y={ny + radius + 1.4}
                     width={labelW}
                     height={4.8}
                     rx={1.2}
-                    fill="rgba(5, 8, 12, 0.88)"
-                    stroke={active ? color : 'rgba(148,163,184,0.22)'}
+                    fill="rgba(5, 8, 12, 0.9)"
+                    stroke={active ? color : 'rgba(148,163,184,0.24)'}
                     strokeWidth={0.22}
                   />
                   <text
@@ -166,7 +187,7 @@ export const NetworkMap: React.FC<NetworkMapProps> = ({ nodes, edges, targetLabe
       </div>
 
       {selected && (
-        <div className="border-t border-white/10 bg-[#070b10] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
+        <div className="border-t border-white/10 bg-[#05090d] px-5 py-3 flex flex-wrap items-center justify-between gap-3">
           <div className="min-w-0">
             <div className="flex items-center gap-2 text-xs font-mono text-slate-400">
               <span style={{ color: GROUP_COLOR[selected.group] }}>{GROUP_TEXT[selected.group]}</span>

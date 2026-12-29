@@ -3,6 +3,7 @@ import { ArrowRight, ShieldCheck, Radar, KeyRound } from 'lucide-react';
 import type { Announcement, BrandingSettings } from '../lib/types';
 import { GhostLogo } from './GhostLogo';
 import { MatrixRain } from './MatrixRain';
+import { ScrambleText } from './ScrambleText';
 
 interface LandingPageProps {
   branding: BrandingSettings;
@@ -24,13 +25,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
   onNavigateAuth,
 }) => {
   return (
-    <div className="min-h-screen bg-[#050709] text-slate-100 flex flex-col">
+    <div className="min-h-screen bg-[#050709] text-slate-100 flex flex-col dg-crt-overlay">
       {/* Three-zone top bar contract */}
       <header className="sticky top-0 z-30 border-b border-white/10 bg-[#050709]/85 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-6 py-4">
           <a
             href="#top"
-            className="flex items-center gap-2.5 font-display text-lg font-bold tracking-wider text-white whitespace-nowrap shrink-0"
+            className="flex items-center gap-2.5 font-display text-lg font-bold tracking-wider text-white whitespace-nowrap shrink-0 dg-glitch"
           >
             <GhostLogo size={30} />
             <span>{branding.appName}</span>
@@ -78,25 +79,25 @@ export const LandingPage: React.FC<LandingPageProps> = ({
             alt=""
             aria-hidden="true"
             referrerPolicy="no-referrer"
-            className="absolute inset-0 h-full w-full object-cover opacity-55"
+            className="absolute inset-0 h-full w-full object-cover opacity-50"
           />
-          <MatrixRain opacity={0.18} density={0.65} className="absolute inset-0 h-full w-full" />
-          <div className="absolute inset-0 bg-gradient-to-b from-[#050709]/80 via-[#050709]/65 to-[#050709]" />
+          <MatrixRain opacity={0.34} density={0.85} className="absolute inset-0 h-full w-full" />
+          <div className="absolute inset-0 bg-gradient-to-b from-[#050709]/72 via-[#050709]/56 to-[#050709]" />
 
           <div className="relative z-10 mx-auto max-w-7xl px-6 py-24 md:py-32">
             <div className="max-w-3xl">
               <div className="mb-6 inline-flex items-center gap-3">
-                <GhostLogo size={46} />
-                <span className="font-mono text-xs text-slate-300">
+                <GhostLogo size={48} />
+                <span className="font-mono text-xs dg-accent-text dg-phosphor">
                   Cybersecurity Intelligence · Owner-Governed RBAC
                 </span>
               </div>
 
               <h1
-                className="font-display font-bold tracking-tight text-white leading-[1.06]"
+                className="font-display font-bold tracking-tight text-white leading-[1.06] dg-glitch"
                 style={{ fontSize: 'clamp(2.35rem, 4.6vw, 4rem)', textWrap: 'balance' }}
               >
-                Map your digital footprint before exposure becomes a breach.
+                <ScrambleText text="Map your digital footprint before exposure becomes a breach." durationMs={850} />
               </h1>
 
               <p className="mt-6 max-w-2xl text-base md:text-lg leading-relaxed text-slate-300">
@@ -157,7 +158,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
           </div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <article className="dg-glass dg-glass-hover rounded-xl p-6">
+            <article className="dg-hud-card dg-glass-hover dg-scan-line rounded-xl p-6">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-[#00ff88]/10 text-[#00ff88]">
                 <Radar className="h-5 w-5" />
               </div>
@@ -167,7 +168,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </p>
             </article>
 
-            <article id="governance" className="dg-glass dg-glass-hover rounded-xl p-6">
+            <article id="governance" className="dg-hud-card dg-glass-hover rounded-xl p-6">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-purple-500/15 text-purple-300">
                 <KeyRound className="h-5 w-5" />
               </div>
@@ -177,7 +178,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               </p>
             </article>
 
-            <article id="security" className="dg-glass dg-glass-hover rounded-xl p-6">
+            <article id="security" className="dg-hud-card dg-glass-hover rounded-xl p-6">
               <div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg bg-cyan-500/15 text-cyan-300">
                 <ShieldCheck className="h-5 w-5" />
               </div>

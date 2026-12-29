@@ -145,7 +145,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   return (
     <div className="space-y-6 dg-fade-up">
       {/* Live Scan Composer */}
-      <section className="dg-glass dg-scan-line rounded-xl p-5 sm:p-6">
+      <section className="dg-hud-card dg-scan-line rounded-xl p-5 sm:p-6">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5">
           <div>
             <h1 className="font-display text-2xl font-bold text-white">Intelligence Dashboard</h1>
@@ -270,7 +270,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       {/* Top Metrics & Activity Row */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Digital Risk Score Gauge */}
-        <section className="dg-glass rounded-xl p-5 lg:col-span-3 flex flex-col justify-between">
+        <section className="dg-hud-card rounded-xl p-5 lg:col-span-3 flex flex-col justify-between">
           <div>
             <h2 className="font-display text-sm font-semibold text-white">Risk Snapshot</h2>
             <p className="font-mono text-[11px] text-slate-400 mt-0.5 truncate">
@@ -288,7 +288,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </section>
 
         {/* Risk Breakdown Bar Chart */}
-        <section className="dg-glass rounded-xl p-5 lg:col-span-5 flex flex-col">
+        <section className="dg-hud-card rounded-xl p-5 lg:col-span-5 flex flex-col">
           <div className="flex items-start justify-between gap-2 mb-4">
             <div>
               <h2 className="font-display text-sm font-semibold text-white">Exposure Vector Breakdown</h2>
@@ -360,7 +360,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
       />
 
       {/* Detailed Tabbed Intelligence Panels */}
-      <section className="dg-glass rounded-xl overflow-hidden">
+      <section className="dg-hud-card rounded-xl overflow-hidden">
         <div className="flex flex-wrap items-center gap-1 border-b border-white/10 bg-[#060a0e] px-4 py-2.5 overflow-x-auto">
           {(
             [

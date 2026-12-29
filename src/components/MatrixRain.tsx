@@ -6,12 +6,12 @@ interface MatrixRainProps {
   density?: number;
 }
 
-const GLYPHS = '01ABCDEF23456789#$%*+=:';
+const GLYPHS = '0123456789ABCDEFﾊﾐﾋｰｳｼﾅﾓﾆｻﾜﾂｵﾘ#$%*+=:';
 
 export const MatrixRain: React.FC<MatrixRainProps> = ({
   className = '',
-  opacity = 0.22,
-  density = 0.85,
+  opacity = 0.28,
+  density = 0.9,
 }) => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -32,6 +32,7 @@ export const MatrixRain: React.FC<MatrixRainProps> = ({
     let height = 0;
     let columns = 0;
     let drops: number[] = [];
+    let speeds: number[] = [];
     let rafId = 0;
     let lastFrame = 0;
 
@@ -41,8 +42,9 @@ export const MatrixRain: React.FC<MatrixRainProps> = ({
       height = parent ? parent.clientHeight : window.innerHeight;
       canvas.width = Math.max(1, width);
       canvas.height = Math.max(1, height);
-      columns = Math.max(8, Math.floor((width / fontSize) * density));
-      drops = Array.from({ length: columns }, () => Math.random() * -40);
+      columns = Math.max(12, Math.floor((width / fontSize) * density));
+      drops = Array.from({ length: columns }, () => Math.random() * -45);
+      speeds = Array.from({ length: columns }, () => 0.55 + Math.random() * 0.85);
     };
 
     resize();
@@ -50,29 +52,38 @@ export const MatrixRain: React.FC<MatrixRainProps> = ({
 
     const draw = (time: number) => {
       rafId = window.requestAnimationFrame(draw);
-      if (time - lastFrame < 68) return; // ~15fps keeps CPU ultra low
+      if (time - lastFrame < 50) return; // smooth ~20fps phosphor trails
       lastFrame = time;
 
-      ctx.fillStyle = 'rgba(5, 7, 9, 0.14)';
+      ctx.fillStyle = 'rgba(5, 7, 9, 0.11)';
       ctx.fillRect(0, 0, width, height);
 
       const accent =
         getComputedStyle(document.documentElement).getPropertyValue('--dg-accent').trim() ||
         '#00ff88';
 
-      ctx.font = `${fontSize}px "JetBrains Mono", monospace`;
+      ctx.font = `600 ${fontSize}px "JetBrains Mono", monospace`;
 
       for (let i = 0; i < drops.length; i++) {
         const ch = GLYPHS[(Math.random() * GLYPHS.length) | 0];
         const x = i * (width / columns);
         const y = drops[i] * fontSize;
-        ctx.fillStyle = i % 9 === 0 ? '#22d3ee' : i % 13 === 0 ? '#a855f7' : accent;
+        const prevY = (drops[i] - 1) * fontSize;
+
+        // Paint previous cell in tinted phosphor trail
+        const trailColor = i % 7 === 0 ? '#22d3ee' : i % 11 === 0 ? '#a855f7' : accent;
+        ctx.fillStyle = trailColor;
+        ctx.fillText(GLYPHS[(Math.random() * GLYPHS.length) | 0], x, prevY);
+
+        // Bright white-mint leading head character
+        ctx.fillStyle = '#ecfff5';
         ctx.fillText(ch, x, y);
 
-        if (y > height && Math.random() > 0.965) {
-          drops[i] = Math.random() * -12;
+        if (y > height && Math.random() > 0.96) {
+          drops[i] = Math.random() * -14;
+          speeds[i] = 0.55 + Math.random() * 0.85;
         }
-        drops[i] += 0.72;
+        drops[i] += speeds[i];
       }
     };
 

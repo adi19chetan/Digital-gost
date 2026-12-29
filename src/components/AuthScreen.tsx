@@ -110,7 +110,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#050709] text-slate-100 grid grid-cols-1 lg:grid-cols-2">
+    <div className="min-h-screen bg-[#050709] text-slate-100 grid grid-cols-1 lg:grid-cols-2 dg-crt-overlay">
       {/* Left architectural vault panel */}
       <aside className="relative hidden lg:flex flex-col justify-between overflow-hidden border-r border-white/10 p-10 bg-[#040608]">
         <img
@@ -118,14 +118,14 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
           alt=""
           aria-hidden="true"
           referrerPolicy="no-referrer"
-          className="absolute inset-0 h-full w-full object-cover opacity-55"
+          className="absolute inset-0 h-full w-full object-cover opacity-50"
         />
-        <MatrixRain opacity={0.14} density={0.5} className="absolute inset-0 h-full w-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#050709] via-[#050709]/40 to-[#050709]/75" />
+        <MatrixRain opacity={0.28} density={0.75} className="absolute inset-0 h-full w-full" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#050709] via-[#050709]/35 to-[#050709]/70" />
 
         <div className="relative z-10 flex items-center gap-3">
           <GhostLogo size={38} />
-          <span className="font-display text-xl font-bold tracking-wider text-white">
+          <span className="font-display text-xl font-bold tracking-wider text-white dg-glitch">
             {branding.appName}
           </span>
         </div>
@@ -152,7 +152,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({
             <span>Back to home</span>
           </button>
 
-          <div className="dg-glass dg-scan-line rounded-xl p-7">
+          <div className="dg-hud-card dg-scan-line rounded-xl p-7">
             <div className="flex items-center gap-3 mb-6">
               <GhostLogo size={36} className="lg:hidden" />
               <div>

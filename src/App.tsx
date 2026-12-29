@@ -256,20 +256,20 @@ export default function App() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#050709] text-slate-100 flex relative">
+    <div className="min-h-screen bg-[#050709] text-slate-100 flex relative dg-crt-overlay">
       {/* Subtle background ambience */}
-      <div className="fixed inset-0 dg-grid-bg dg-circuit-bg pointer-events-none opacity-70" />
-      <MatrixRain opacity={0.045} density={0.4} className="fixed inset-0 h-full w-full pointer-events-none" />
+      <div className="fixed inset-0 dg-circuit-bg pointer-events-none opacity-85" />
+      <MatrixRain opacity={0.11} density={0.62} className="fixed inset-0 h-full w-full pointer-events-none" />
 
       {/* Sidebar (Desktop) */}
       <aside className="hidden lg:flex sticky top-0 h-screen z-20 w-64 shrink-0 flex-col border-r border-white/10 bg-[#060a0e]/92 backdrop-blur-xl">
         <div className="flex items-center gap-3 px-5 py-5 border-b border-white/10">
           <GhostLogo size={34} />
           <div className="min-w-0">
-            <p className="font-display text-sm font-bold tracking-wider text-white truncate">
+            <p className="font-display text-sm font-bold tracking-wider text-white truncate dg-glitch">
               {branding.appName}
             </p>
-            <p className="font-mono text-[10px] dg-accent-text">{session.user.role}</p>
+            <p className="font-mono text-[10px] dg-accent-text dg-phosphor">{session.user.role}</p>
           </div>
         </div>
 
