@@ -1,0 +1,6 @@
+{
+  "name": "DIGITAL GHOST",
+  "description": "Cybersecurity intelligence command centre for digital footprint discovery, exposure analysis, and owner-controlled platform governance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
